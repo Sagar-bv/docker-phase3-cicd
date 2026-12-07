@@ -12,7 +12,8 @@ FROM python:3.12-alpine AS builder
 WORKDIR /app
 
 # Build-time only dependencies needed to compile some Python wheels on Alpine
-RUN apk add --no-cache gcc musl-dev libffi-dev
+RUN apk upgrade --no-cache && \
+    apk add --no-cache gcc musl-dev libffi-dev
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
@@ -24,7 +25,9 @@ FROM python:3.12-alpine
 WORKDIR /app
 
 # Create a dedicated, unprivileged user to run the app
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN apk upgrade --no-cache && \
+    addgroup -S appgroup && \
+    adduser -S appuser -G appgroup
 
 # Copy only the installed packages (no compilers/build tools) + app code
 COPY --from=builder /root/.local /home/appuser/.local
