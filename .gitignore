@@ -1,0 +1,6 @@
+phase3-advanced/venv/
+phase3-advanced/.pytest_cache/
+phase3-advanced/**/__pycache__/
+*.py[cod]
+.env
+*.pem
